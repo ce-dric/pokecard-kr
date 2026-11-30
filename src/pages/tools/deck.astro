@@ -1,0 +1,248 @@
+---
+import Base from "../../layouts/Base.astro";
+import { OFFICIAL_REGULATION_PDF, OFFICIAL_REGULATION_QNA } from "../../lib/regulation.mjs";
+import { withBase } from "../../lib/sets";
+import { SITE_NAME } from "../../lib/site";
+
+const title = `스탠다드 덱 검사 | ${SITE_NAME}`;
+const description =
+  "수록된 한국판 카드로 60장 덱을 이 브라우저 안에서 검사합니다. 기본 에너지, ACE SPEC 1장, 같은 이름 4장, 스탠다드 마크를 보여 줍니다.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "스탠다드 덱 검사",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Web",
+  inLanguage: "ko-KR",
+  url: Astro.url.href,
+  description,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+};
+---
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <div class="wrap deck-tool" data-deck-check>
+    <header class="mast">
+      <p class="crumbs"><a href={withBase("")}>세트</a> / 덱 검사</p>
+      <div class="mast-row">
+        <h1>스탠다드 덱 검사</h1>
+      </div>
+      <p class="lede">
+        고른 카드는 이 브라우저 안에서만 계산합니다. 덱은 서버로 보내지 않습니다.
+        60장인지, 기본 에너지는 몇 장인지, ACE SPEC는 1장 이하인지, 같은 이름은 4장 이하인지를 보여 줍니다.
+      </p>
+    </header>
+
+    <div class="deck-layout">
+      <section aria-label="카드 고르기">
+        <label class="deck-label" for="deck-q">카드 찾기</label>
+        <input
+          id="deck-q"
+          class="deck-query"
+          data-deck-query
+          type="search"
+          placeholder="이름 또는 번호"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="search"
+        />
+        <p class="deck-hint" data-deck-hint>이름 또는 번호를 입력하면 수록 카드가 나옵니다.</p>
+        <ul class="deck-results" data-deck-results hidden></ul>
+
+        <div class="deck-list-head">
+          <h2>덱</h2>
+          <button type="button" data-deck-clear disabled>덱 비우기</button>
+        </div>
+        <p class="deck-hint" data-deck-empty>아직 넣은 카드가 없습니다.</p>
+        <ol class="deck-list" data-deck-list hidden></ol>
+      </section>
+
+      <section class="deck-panel" aria-live="polite">
+        <h2>검사</h2>
+        <dl class="deck-readout">
+          <div>
+            <dt>장수</dt>
+            <dd data-readout="size">0장 / 60장</dd>
+          </div>
+          <div>
+            <dt>기본 에너지</dt>
+            <dd data-readout="energy">0장. 기본 에너지는 같은 이름 4장 제한에 포함하지 않습니다.</dd>
+          </div>
+          <div>
+            <dt>ACE SPEC</dt>
+            <dd data-readout="ace">0장 / 1장</dd>
+          </div>
+          <div>
+            <dt>같은 이름</dt>
+            <dd data-readout="copies">같은 이름은 4장 이하입니다.</dd>
+          </div>
+          <div>
+            <dt>스탠다드</dt>
+            <dd data-readout="standard">카드를 넣으면 표시됩니다.</dd>
+          </div>
+        </dl>
+        <p class="deck-verdict" data-deck-verdict>카드를 넣으면 60장, 기본 에너지, ACE SPEC, 같은 이름 4장을 계산합니다.</p>
+        <ul class="deck-problems" data-deck-problems hidden></ul>
+        <p class="deck-note">
+          카드가 스탠다드에서 쓸 수 있는지는 수록된 마크와 예외 목록으로만 판단합니다.
+          대회 전에
+          <a href={OFFICIAL_REGULATION_QNA} rel="noopener noreferrer">공식 레귤레이션 안내</a>와
+          <a href={OFFICIAL_REGULATION_PDF} rel="noopener noreferrer">2026 배틀 규정 PDF</a>를 다시 확인하세요.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import catalog from "virtual:deck-catalog";
+  import { mountDeckTool } from "../../lib/deck-page.js";
+
+  mountDeckTool(document.querySelector("[data-deck-check]"), catalog);
+</script>
+
+<style>
+  .deck-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    gap: 1.25rem;
+    align-items: start;
+    padding-bottom: 1rem;
+  }
+
+  .deck-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .deck-query {
+    width: 100%;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    border-radius: var(--r);
+    padding: 0.55rem 0.75rem;
+  }
+
+  .deck-hint,
+  .deck-note,
+  .deck-meta {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .deck-hint { margin: 0.45rem 0 0; }
+
+  .deck-results,
+  .deck-list,
+  .deck-problems {
+    list-style: none;
+    margin: 0.55rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .deck-list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.3rem;
+  }
+
+  .deck-list-head h2,
+  .deck-panel h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .deck-tool button {
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    cursor: pointer;
+  }
+
+  .deck-tool button:hover { border-color: var(--accent); }
+  .deck-tool button:disabled { opacity: 0.45; cursor: default; }
+
+  .deck-hit,
+  .deck-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .deck-hit img,
+  .deck-row img {
+    width: 36px;
+    height: 50px;
+    object-fit: contain;
+    background: var(--surface2);
+    border-radius: var(--r-card);
+    flex: none;
+  }
+
+  .deck-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    flex: 1;
+  }
+
+  .deck-title {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .deck-add { flex: none; }
+
+  .deck-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: none;
+  }
+
+  .deck-amount {
+    min-width: 2.4rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .deck-panel {
+    position: sticky;
+    top: 0.75rem;
+    background: var(--surface);
+    border-radius: var(--r);
+    padding: 0.95rem 1rem 1rem;
+  }
+
+  .deck-readout { margin: 0.8rem 0 0; }
+  .deck-readout div { padding: 0.45rem 0; border-bottom: 1px solid var(--rule); }
+  .deck-readout dt { color: var(--muted); font-size: 12px; }
+  .deck-readout dd { margin: 0.12rem 0 0; }
+
+  .deck-readout dd[data-state="bad"],
+  .deck-verdict[data-state="bad"] { color: #c2412d; }
+
+  .deck-readout dd[data-state="ok"],
+  .deck-verdict[data-state="ok"] { color: #1f7a45; }
+
+  .deck-verdict { margin: 0.9rem 0 0; font-weight: 700; }
+  .deck-problems { margin-top: 0.55rem; }
+  .deck-problems li { color: #c2412d; }
+  .deck-note { margin: 0.9rem 0 0; }
+
+  @media (max-width: 760px) {
+    .deck-layout { grid-template-columns: 1fr; }
+    .deck-panel { position: static; }
+  }
+</style>

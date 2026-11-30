@@ -1,5 +1,6 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
+import { deckCatalogPlugin } from "./src/lib/deck-catalog-plugin.mjs";
 import { searchIndexPlugin } from "./src/lib/search-index-plugin.mjs";
 
 const site = process.env.SITE_URL || "https://ce-dric.github.io";
@@ -11,6 +12,6 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [sitemap()],
   vite: {
-    plugins: [searchIndexPlugin()],
+    plugins: [searchIndexPlugin(), deckCatalogPlugin()],
   },
 });
