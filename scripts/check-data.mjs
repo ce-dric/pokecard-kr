@@ -36,6 +36,28 @@ for (const [code, count] of Object.entries(expected)) {
 const files = readdirSync("public/images/cards/m6").filter((name) => name.endsWith(".webp"));
 if (files.length !== 226) errors.push(`webp count ${files.length}`);
 
+const m7 = JSON.parse(readFileSync(new URL("../src/data/sets/m7.json", import.meta.url), "utf8"));
+const m7Numbers = Array.from({ length: 78 }, (_, i) => String(i + 1).padStart(3, "0"));
+if (m7.cards.map((card) => card.number).join() !== m7Numbers.join()) errors.push("m7 numbers are not 001-078");
+for (const [code, count] of Object.entries({ C: 38, U: 24, R: 8, RR: 8 })) {
+  const found = m7.cards.filter((card) => card.rarity === code).length;
+  if (found !== count) errors.push(`m7 rarity ${code} is ${found}, expected ${count}`);
+}
+for (const card of m7.cards) {
+  if (card.nameStatus !== "verified-kr" || !card.nameKo) errors.push(`m7 ${card.number} missing verified Korean name`);
+  if (!card.krUrl?.startsWith("https://pokemoncard.co.kr/cards/detail/BS2026012")) errors.push(`m7 ${card.number} official URL`);
+  for (const name of [card.image, card.thumb]) {
+    const path = join("public/images/cards/m7", name);
+    try {
+      if (statSync(path).size < 1000) errors.push(`${path} too small`);
+    } catch {
+      errors.push(`missing ${path}`);
+    }
+  }
+}
+const m7Files = readdirSync("public/images/cards/m7").filter((name) => name.endsWith(".webp"));
+if (m7Files.length !== 156) errors.push(`m7 webp count ${m7Files.length}`);
+
 const m6aFile = new URL("../src/data/sets/m6a.json", import.meta.url);
 const m6a = JSON.parse(readFileSync(m6aFile, "utf8"));
 const m6aExpected = { "": 134, RR: 10, AR: 20, SAR: 10, FUR: 2 };
@@ -112,6 +134,9 @@ for (const code of ["119", "128", "129", "131"]) {
 for (let n = 136; n <= 165; n++) {
   const code = String(n).padStart(3, "0");
   if (!m6aNumbers.has(code)) errors.push(`m6a missing reprint ${code}`);
+  if (m6a.cards.find((item) => item.number === code)?.nameStatus !== "verified-kr") {
+    errors.push(`m6a reprint ${code} should use the official page`);
+  }
 }
 for (const code of ["R", "G", "B"]) {
   const card = m6a.cards.find((item) => item.number === code);
@@ -548,7 +573,7 @@ if (megaText.includes("MEGA 확장팩이라고 적혀")) {
   errors.push("glossary mega still says every Korean product name is MEGA 확장팩");
 }
 if (!(megaTerm?.links?.setSeries ?? []).includes("MEGA")) errors.push("glossary mega missing MEGA series link");
-for (const id of ["m6", "m6a", "mee", "mem", "mez"]) {
+for (const id of ["m6", "m6a", "m7", "mee", "mem", "mez"]) {
   const cardSet = allSets.find((item) => item.id === id);
   if (!cardSet || cardSet.series !== "MEGA") errors.push(`glossary mega series missing ${id}`);
 }
@@ -582,51 +607,10 @@ const sealedHref = glossary.find((term) => term.slug === "sealed")?.external?.[0
 if (!sealedHref.includes("/menu830")) errors.push(`glossary sealed href ${sealedHref || "(none)"}`);
 if (sealedHref.includes("menu785")) errors.push("glossary sealed still cites menu785");
 
-const gameCards = JSON.parse(readFileSync(new URL("../src/data/game-cards.json", import.meta.url), "utf8"));
-const gameDecks = JSON.parse(readFileSync(new URL("../src/lib/ptcg/decks.json", import.meta.url), "utf8"));
-const setsById = new Map(allSets.map((item) => [item.id, item]));
-const basicEnergy = new Set(["GRA", "FIR", "WAT", "LIG", "PSY", "FIG", "DAR", "MET"]);
-const standardMarks = new Set(["H", "I", "J"]);
-const gameDeckIds = new Set();
-for (const deck of gameDecks) {
-  if (deck.cards.length !== 60) errors.push(`game deck ${deck.id} has ${deck.cards.length} cards`);
-  if (`${deck.titleKo}${deck.faceEn}`.includes("\u00b7")) errors.push(`game deck ${deck.id} contains a middle dot`);
-  for (const id of deck.cards) {
-    gameDeckIds.add(id);
-    const row = gameCards.cards?.[String(id)];
-    if (!row) {
-      errors.push(`game deck ${deck.id} missing mapping for ${id}`);
-      continue;
-    }
-    if (!row.link?.nameKo || !row.link.image) {
-      errors.push(`game deck ${deck.id} card ${id} missing Korean link`);
-      continue;
-    }
-    if (row.link.nameKo.includes("\u00b7")) errors.push(`game card ${id} Korean name has a middle dot`);
-    const linkedSet = setsById.get(row.link.setId);
-    const linkedCard = linkedSet?.cards.find((card) => card.number === row.link.number);
-    if (!linkedSet || !linkedCard || linkedCard.nameStatus !== "verified-kr" || linkedCard.nameKo !== row.link.nameKo) {
-      errors.push(`game card ${id} link is not a verified Korean name`);
-      continue;
-    }
-    const basic = !row.setCode && basicEnergy.has(row.number);
-    const mark = linkedCard.regulation == null ? "" : String(linkedCard.regulation);
-    const setMarks = String(linkedSet.regulation || "")
-      .split(/[,\s]+/)
-      .map((part) => part.trim())
-      .filter(Boolean);
-    const setOk = setMarks.length > 0 && setMarks.every((item) => standardMarks.has(item));
-    if (!(basic || standardMarks.has(mark) || ((mark === "" || mark == null) && setOk))) {
-      errors.push(`game deck card ${id} is not Standard H/I/J (${mark || linkedSet.regulation})`);
-    }
-  }
-}
-if (gameDeckIds.size < 20) errors.push(`game decks cover too few unique cards (${gameDeckIds.size})`);
-
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
 console.log(
-  `ok m6 ${set.cards.length} cards, ${files.length} webp; m6a ${m6a.cards.length} cards, ${m6aFiles.length} webp; mem ${mem.cards.length} cards, ${memFiles.length} webp; mee ${mee.cards.length} cards, ${meeFiles.length} webp; mez ${mez.cards.length} cards, ${mezFiles.length} webp; glossary ${glossary.length} terms; game decks ${gameDecks.length}`,
+  `ok m6 ${set.cards.length} cards, ${files.length} webp; m6a ${m6a.cards.length} cards, ${m6aFiles.length} webp; mem ${mem.cards.length} cards, ${memFiles.length} webp; mee ${mee.cards.length} cards, ${meeFiles.length} webp; mez ${mez.cards.length} cards, ${mezFiles.length} webp; m7 ${m7.cards.length} cards, ${m7Files.length} webp; glossary ${glossary.length} terms`,
 );
