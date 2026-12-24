@@ -585,6 +585,38 @@ def build_card(kr: dict) -> dict:
     return card
 
 
+# 113 has no Korean detail page yet. The image is the Japanese official one and the
+# Korean name comes from the regular print (076). Replace it when the page opens.
+JP_ONLY_IMAGE = "https://www.pokemon-card.com/ex/m7/assets/images/card/m7-113-m01h7.webp"
+
+
+def add_jp_only(cards: list[dict], images: bool = True) -> None:
+    base = next(card for card in cards if card["number"] == "076")
+    cards.append(
+        {
+            **base,
+            "number": "113",
+            "rarity": "SAR",
+            "illustrator": "Tetsuo Hara",
+            "krCardId": "",
+            "krUrl": "",
+            "verifiedUrl": "https://www.pokemon-card.com/ex/m7/",
+            "jpCardId": None,
+            "jpUrl": None,
+            "jpNumber": "113",
+            "jpRarity": "SAR",
+            "image": "113.webp",
+            "thumb": "113-thumb.webp",
+            "imageSource": JP_ONLY_IMAGE,
+            "jpImageOnly": True,
+        }
+    )
+    if images:
+        raw = fetch(JP_ONLY_IMAGE)
+        save_webp(raw, IMG_DIR / "113.webp", 640, "")
+        save_webp(raw, IMG_DIR / "113-thumb.webp", 280, "")
+
+
 def main() -> None:
     print("fetch korean cards")
     kr_rows = fetch_kr_ids()
@@ -639,6 +671,8 @@ def main() -> None:
         print("download images")
         download_images(kr_rows)
 
+    add_jp_only(cards, images=__import__("os").environ.get("SKIP_IMAGES") != "1")
+
     payload = {
         "id": "m7",
         "slug": "hadou-seeker",
@@ -656,13 +690,13 @@ def main() -> None:
         "cardsPerPack": 5,
         "packsPerBox": 30,
         "printedTotal": 78,
-        "cardCount": 78,
+        "cardCount": len(cards),
         "krProductUrl": "https://pokemoncard.co.kr/card/1004",
         "jpSetUrl": "https://www.pokemon-card.com/ex/m7/",
         "notes": [
             "카드 번호는 한국 공식 카드 검색 상세 페이지의 번호를 따른다.",
             "075번과 077번은 일본판 수록 순서와 서로 바뀌어 있다.",
-            "시크릿 카드는 한국 공식 상세 페이지가 열리면 추가한다.",
+            "113번은 일본판 공식 이미지다. 나머지 시크릿 카드는 한국 공식 상세 페이지가 열리면 추가한다.",
         ],
         "cards": cards,
     }

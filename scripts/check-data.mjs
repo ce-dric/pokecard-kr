@@ -37,15 +37,15 @@ const files = readdirSync("public/images/cards/m6").filter((name) => name.endsWi
 if (files.length !== 226) errors.push(`webp count ${files.length}`);
 
 const m7 = JSON.parse(readFileSync(new URL("../src/data/sets/m7.json", import.meta.url), "utf8"));
-const m7Numbers = Array.from({ length: 78 }, (_, i) => String(i + 1).padStart(3, "0"));
-if (m7.cards.map((card) => card.number).join() !== m7Numbers.join()) errors.push("m7 numbers are not 001-078");
-for (const [code, count] of Object.entries({ C: 38, U: 24, R: 8, RR: 8 })) {
+const m7Numbers = [...Array.from({ length: 78 }, (_, i) => String(i + 1).padStart(3, "0")), "113"];
+if (m7.cards.map((card) => card.number).join() !== m7Numbers.join()) errors.push("m7 numbers are not 001-078 and 113");
+for (const [code, count] of Object.entries({ C: 38, U: 24, R: 8, RR: 8, SAR: 1 })) {
   const found = m7.cards.filter((card) => card.rarity === code).length;
   if (found !== count) errors.push(`m7 rarity ${code} is ${found}, expected ${count}`);
 }
 for (const card of m7.cards) {
   if (card.nameStatus !== "verified-kr" || !card.nameKo) errors.push(`m7 ${card.number} missing verified Korean name`);
-  if (!card.krUrl?.startsWith("https://pokemoncard.co.kr/cards/detail/BS2026012")) errors.push(`m7 ${card.number} official URL`);
+  if (!card.jpImageOnly && !card.krUrl?.startsWith("https://pokemoncard.co.kr/cards/detail/BS2026012")) errors.push(`m7 ${card.number} official URL`);
   for (const name of [card.image, card.thumb]) {
     const path = join("public/images/cards/m7", name);
     try {
@@ -56,7 +56,7 @@ for (const card of m7.cards) {
   }
 }
 const m7Files = readdirSync("public/images/cards/m7").filter((name) => name.endsWith(".webp"));
-if (m7Files.length !== 156) errors.push(`m7 webp count ${m7Files.length}`);
+if (m7Files.length !== 158) errors.push(`m7 webp count ${m7Files.length}`);
 
 for (const [id, count, prefix] of [["mf", 49, "BS2026010"], ["mg", 41, "BS2026011"]]) {
   const deck = JSON.parse(readFileSync(new URL(`../src/data/sets/${id}.json`, import.meta.url), "utf8"));

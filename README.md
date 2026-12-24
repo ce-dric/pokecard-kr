@@ -42,6 +42,7 @@ Home passes `useBox` to `SetRow`. Other lists keep the card thumbnail. The visib
 - Japanese pages may fill `jpNumber`, `jpUrl`, and cross-checks. Do not fill a Korean name, number, rarity, or type from a Japanese page.
 - A blank rarity on the Korean page stays `""`.
 - Exception for `m6a`: the three RGB cards have no official detail page. Their names and photos come from the owner blog (`nameStatus: owner-blog`, `imageSource` set). Recheck them when official pages open. Do not extend this to another set without the owner's approval.
+- Exception for `m7` 113: no Korean detail page yet, so it shows the Japanese official image (`jpImageOnly`) with the Korean name of the regular print (076). Replace it when the official page opens.
 - If the Korean name is not on that page, set `nameStatus` to `ja-fallback` and show the Japanese name. Do not invent a Korean name.
 - Do not write U+00B7 (middle dot) in data, page copy, comments, or commit messages.
 - Card images: save WebP and watermark the bottom-right with `draw_watermark` in the prepare scripts. The mark is `세드릭` plus a smaller `blog.naver.com/mdsd12`. Full images are about 640px wide. Thumbs are about 280px wide.

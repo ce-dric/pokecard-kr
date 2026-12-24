@@ -106,7 +106,7 @@ const jsonLd = {
           fetchpriority="high"
           decoding="async"
         />
-        <figcaption class="caption">이미지 출처: 포켓몬 공식</figcaption>
+        <figcaption class="caption">{card.jpImageOnly ? "일본판 이미지, 출처: 일본 포켓몬 공식. 한국 공식 등록 후 교체합니다." : "이미지 출처: 포켓몬 공식"}</figcaption>
       </figure>
       <div class="card-copy">
         <div class="eyebrow">
@@ -116,6 +116,7 @@ const jsonLd = {
         <h1>
           {heading}
           {usesJapaneseName(card) && <span class="ja-fallback">일본판 기준</span>}
+          {card.jpImageOnly && <span class="ja-fallback">일본판 이미지</span>}
         </h1>
         <p class="lede">
           {set.productNameKo} {collector(card)}{" "}
@@ -202,7 +203,7 @@ const jsonLd = {
           <dd><a class="more" href={withBase(`sets/${set.slug}/`)}>{set.nameKo}</a></dd>
         </dl>
         <ul class="text-links">
-          <li><a href={official} rel="noopener noreferrer">한국 공식 카드 페이지</a></li>
+          <li><a href={official} rel="noopener noreferrer">{card.jpImageOnly ? "일본 공식 세트 페이지" : "한국 공식 카드 페이지"}</a></li>
           {card.jpUrl && <li><a href={card.jpUrl} rel="noopener noreferrer">일본 공식 카드 페이지</a></li>}
           {card.rarity && (
             <li>
