@@ -36,6 +36,28 @@ for (const [code, count] of Object.entries(expected)) {
 const files = readdirSync("public/images/cards/m6").filter((name) => name.endsWith(".webp"));
 if (files.length !== 226) errors.push(`webp count ${files.length}`);
 
+const m7 = JSON.parse(readFileSync(new URL("../src/data/sets/m7.json", import.meta.url), "utf8"));
+const m7Numbers = Array.from({ length: 78 }, (_, i) => String(i + 1).padStart(3, "0"));
+if (m7.cards.map((card) => card.number).join() !== m7Numbers.join()) errors.push("m7 numbers are not 001-078");
+for (const [code, count] of Object.entries({ C: 38, U: 24, R: 8, RR: 8 })) {
+  const found = m7.cards.filter((card) => card.rarity === code).length;
+  if (found !== count) errors.push(`m7 rarity ${code} is ${found}, expected ${count}`);
+}
+for (const card of m7.cards) {
+  if (card.nameStatus !== "verified-kr" || !card.nameKo) errors.push(`m7 ${card.number} missing verified Korean name`);
+  if (!card.krUrl?.startsWith("https://pokemoncard.co.kr/cards/detail/BS2026012")) errors.push(`m7 ${card.number} official URL`);
+  for (const name of [card.image, card.thumb]) {
+    const path = join("public/images/cards/m7", name);
+    try {
+      if (statSync(path).size < 1000) errors.push(`${path} too small`);
+    } catch {
+      errors.push(`missing ${path}`);
+    }
+  }
+}
+const m7Files = readdirSync("public/images/cards/m7").filter((name) => name.endsWith(".webp"));
+if (m7Files.length !== 156) errors.push(`m7 webp count ${m7Files.length}`);
+
 const m6aFile = new URL("../src/data/sets/m6a.json", import.meta.url);
 const m6a = JSON.parse(readFileSync(m6aFile, "utf8"));
 const m6aExpected = { "": 134, RR: 10, AR: 20, SAR: 10, FUR: 2 };
@@ -548,7 +570,7 @@ if (megaText.includes("MEGA 확장팩이라고 적혀")) {
   errors.push("glossary mega still says every Korean product name is MEGA 확장팩");
 }
 if (!(megaTerm?.links?.setSeries ?? []).includes("MEGA")) errors.push("glossary mega missing MEGA series link");
-for (const id of ["m6", "m6a", "mee", "mem", "mez"]) {
+for (const id of ["m6", "m6a", "m7", "mee", "mem", "mez"]) {
   const cardSet = allSets.find((item) => item.id === id);
   if (!cardSet || cardSet.series !== "MEGA") errors.push(`glossary mega series missing ${id}`);
 }
@@ -587,5 +609,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `ok m6 ${set.cards.length} cards, ${files.length} webp; m6a ${m6a.cards.length} cards, ${m6aFiles.length} webp; mem ${mem.cards.length} cards, ${memFiles.length} webp; mee ${mee.cards.length} cards, ${meeFiles.length} webp; mez ${mez.cards.length} cards, ${mezFiles.length} webp; glossary ${glossary.length} terms`,
+  `ok m6 ${set.cards.length} cards, ${files.length} webp; m6a ${m6a.cards.length} cards, ${m6aFiles.length} webp; mem ${mem.cards.length} cards, ${memFiles.length} webp; mee ${mee.cards.length} cards, ${meeFiles.length} webp; mez ${mez.cards.length} cards, ${mezFiles.length} webp; m7 ${m7.cards.length} cards, ${m7Files.length} webp; glossary ${glossary.length} terms`,
 );
