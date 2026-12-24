@@ -796,7 +796,7 @@ def main() -> None:
         "nameKo": "메가장크로다일, 메가망나뇽, 메가팬텀",
         "nameJa": "メガオーダイル、メガカイリュー、メガゲンガー",
         "productNameKo": PRODUCT.replace("\u30fb", ", "),
-        "productNameJa": "ポケモンカードゲーム MEGA スペシャルデッキセットMEGA メガオーダイル、メガカイリュー、メガゲンガー",
+        "productNameJa": "ポケモンカードゲーム MEGA スペシャルデッキセットMEGA メガオーダイル・メガカイリュー・メガゲンガー",
         "series": "MEGA",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "MG",
