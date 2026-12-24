@@ -34,7 +34,7 @@ FONT_PATH = next(
     if Path(path).exists()
 )
 UA = "Mozilla/5.0 (compatible; dataset-builder/1.0)"
-PRODUCT = "MEGA 스페셜 덱 세트 MEGA 「메가장크로다일・메가망나뇽・메가팬텀」"
+PRODUCT = "MEGA 스페셜 덱 세트 MEGA 「메가장크로다일\u30fb메가망나뇽\u30fb메가팬텀」"
 ID_MIN = 1
 ID_MAX = 60
 
@@ -435,7 +435,8 @@ def fetch_jp_cards() -> list[dict]:
                 "se_ta": "",
                 "regulation_sidebar_form": "all",
                 "regulation": "all",
-                "pg": "MG",
+                # The official MG product list includes its shared basic energy cards.
+                "pg": "963",
                 "illust": "",
                 "sm_and_keyword": "true",
                 "page": str(page),
@@ -794,8 +795,8 @@ def main() -> None:
         "slug": "special-deck-set-mega",
         "nameKo": "메가장크로다일, 메가망나뇽, 메가팬텀",
         "nameJa": "メガオーダイル、メガカイリュー、メガゲンガー",
-        "productNameKo": PRODUCT.replace("・", ", "),
-        "productNameJa": "ポケモンカードゲーム MEGA スペシャルデッキセットMEGA メガオーダイル・メガカイリュー・メガゲンガー",
+        "productNameKo": PRODUCT.replace("\u30fb", ", "),
+        "productNameJa": "ポケモンカードゲーム MEGA スペシャルデッキセットMEGA メガオーダイル、メガカイリュー、メガゲンガー",
         "series": "MEGA",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "MG",
