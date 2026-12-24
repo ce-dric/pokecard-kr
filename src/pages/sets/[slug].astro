@@ -1,4 +1,5 @@
 ---
+import { isDeckBundle } from "../../lib/deck-bundle.mjs";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Base from "../../layouts/Base.astro";
@@ -55,6 +56,7 @@ const jsonLd = {
 const rarities = rarityCounts(set);
 const types = typeCounts(set);
 const printed = String(set.printedTotal).padStart(3, "0");
+const hasSecret = set.cards.some((card) => Number(card.number) > set.printedTotal);
 const opinion = presentSetOpinion(opinions, set.id);
 const infoLinks = externalLinks(set);
 const hitSections = hitGroups(set);
@@ -119,7 +121,7 @@ const ledeText = hitsNote
         <dt>수록</dt>
         <dd>
           <span class="num">{set.cardCount}</span>종
-          <small>표기 {printed}번 + 시크릿</small>
+          <small>표기 {printed}번{hasSecret ? " + 시크릿" : ""}</small>
         </dd>
       </div>
       {set.packsPerBox > 1 ? (
@@ -141,10 +143,10 @@ const ledeText = hitsNote
         </>
       ) : (
         <div>
-          <dt>덱</dt>
+          <dt>{isDeckBundle(set) ? "세트" : "덱"}</dt>
           <dd>
             {formatWon(set.packPriceKr)}
-            <small>{set.cardsPerPack}장</small>
+            <small>{isDeckBundle(set) ? `60장 덱 ${set.cardsPerPack / 60}개` : `${set.cardsPerPack}장`}</small>
           </dd>
         </div>
       )}

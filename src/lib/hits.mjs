@@ -83,11 +83,12 @@ export function hitCards(set) {
 
 export function hitNote(set) {
   if (hitCards(set).length) return "";
+  const kind = `${set?.productNameKo || ""}`.includes("덱 세트") ? "덱 세트" : "스타터 세트";
   if (isStarterSet(set) && !hasPrintedRarity(set)) {
-    return "이 상품은 스타터 세트입니다. 공식 상세에 레어도 표기가 없어 힛카드를 나누지 않습니다.";
+    return `이 상품은 ${kind}입니다. 공식 상세에 레어도 표기가 없어 힛카드를 나누지 않습니다.`;
   }
   if (isStarterSet(set)) {
-    return "이 상품은 스타터 세트라 힛카드 목록에서 빼 둡니다.";
+    return `이 상품은 ${kind}라 힛카드 목록에서 빼 둡니다.`;
   }
   if (!hasPrintedRarity(set)) {
     return "공식 상세에 레어도 표기가 없어 힛카드를 나누지 않습니다.";
