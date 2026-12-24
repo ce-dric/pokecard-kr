@@ -87,21 +87,6 @@
   margin-bottom: 0;
 }
 
-.rules-page .rules-diff {
-  margin: 0.85rem 0 1.1rem;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid var(--rule-strong);
-  background: #fffaf0;
-}
-
-.rules-page .rules-diff h2 {
-  margin-top: 0;
-}
-
-.rules-page .rules-diff li + li {
-  margin-top: 0.45rem;
-}
-
 .rules-page .rules-sources {
   margin-top: 1.6rem;
   padding-top: 0.85rem;
