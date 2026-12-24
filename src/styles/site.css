@@ -1490,11 +1490,18 @@ dl.specs dd:last-child { border-bottom: 0; }
   .site-search { max-width: none; justify-self: stretch; }
 
   .nav {
-    margin: 0 -16px;
-    padding: 0 10px 10px;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 2px 4px;
+    margin: 0;
+    padding: 0 0 8px;
   }
 
-  .nav a { padding: 8px 8px 10px; }
+  .nav a,
+  .nav a:visited,
+  .nav a:hover {
+    padding: 5px 9px;
+  }
 
   .mast { padding: calc(28px * var(--d)) 0 calc(18px * var(--d)); }
   h1, .mast h1, .shero h1, .card-copy h1 { font-size: 26px; }
@@ -1578,7 +1585,12 @@ dl.specs dd:last-child { border-bottom: 0; }
   .rar { grid-template-columns: 1fr; }
 
   .filter-row,
-  .frow { flex-direction: column; gap: 6px; }
+  .frow {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
 
   .filter-label,
   .frow > span { padding: 0; }
@@ -1587,14 +1599,47 @@ dl.specs dd:last-child { border-bottom: 0; }
   .frow > div {
     flex-wrap: nowrap;
     overflow-x: auto;
-    width: 100%;
+    width: auto;
+    max-width: calc(100% + 32px);
     scrollbar-width: none;
-    margin-right: -16px;
-    padding-right: 16px;
+    scroll-padding-inline: 16px;
+    margin: 0 -16px;
+    padding: 0 16px;
   }
 
   .filter-options::-webkit-scrollbar,
   .frow > div::-webkit-scrollbar { display: none; }
+
+  .filter-row[data-scroll-left]::before,
+  .filter-row[data-scroll-right]::after {
+    position: absolute;
+    top: 25px;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .filter-row[data-scroll-left]::before {
+    content: "";
+    left: -16px;
+    width: 28px;
+    background: linear-gradient(to right, var(--bg) 25%, color-mix(in srgb, var(--bg) 0%, transparent));
+  }
+
+  .filter-row[data-scroll-right]::after {
+    content: "›";
+    right: -16px;
+    width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--muted);
+    background: linear-gradient(to right, color-mix(in srgb, var(--bg) 0%, transparent), var(--bg) 58%);
+  }
 
   .grid,
   .grid-spot,

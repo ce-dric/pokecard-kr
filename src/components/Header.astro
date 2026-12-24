@@ -224,4 +224,25 @@ const base = import.meta.env.BASE_URL;
       }
     });
   }
+
+  const filterLists = [...document.querySelectorAll<HTMLElement>(".filter-options")];
+  if (filterLists.length) {
+    const syncFilterHints = () => {
+      for (const listEl of filterLists) {
+        const row = listEl.closest<HTMLElement>(".filter-row");
+        if (!row) continue;
+        const overflow = listEl.scrollWidth - listEl.clientWidth > 2;
+        const left = overflow && listEl.scrollLeft > 2;
+        const right = overflow && listEl.scrollLeft + listEl.clientWidth < listEl.scrollWidth - 2;
+        row.toggleAttribute("data-scroll-left", left);
+        row.toggleAttribute("data-scroll-right", right);
+      }
+    };
+    for (const listEl of filterLists) {
+      listEl.addEventListener("scroll", syncFilterHints, { passive: true });
+    }
+    window.addEventListener("resize", syncFilterHints, { passive: true });
+    syncFilterHints();
+    document.fonts?.ready.then(syncFilterHints);
+  }
 </script>
