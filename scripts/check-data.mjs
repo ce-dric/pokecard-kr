@@ -134,6 +134,9 @@ for (const code of ["119", "128", "129", "131"]) {
 for (let n = 136; n <= 165; n++) {
   const code = String(n).padStart(3, "0");
   if (!m6aNumbers.has(code)) errors.push(`m6a missing reprint ${code}`);
+  if (m6a.cards.find((item) => item.number === code)?.nameStatus !== "verified-kr") {
+    errors.push(`m6a reprint ${code} should use the official page`);
+  }
 }
 for (const code of ["R", "G", "B"]) {
   const card = m6a.cards.find((item) => item.number === code);
