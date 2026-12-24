@@ -15,13 +15,13 @@
   "cardsPerPack": 5,
   "packsPerBox": 30,
   "printedTotal": 78,
-  "cardCount": 78,
+  "cardCount": 79,
   "krProductUrl": "https://pokemoncard.co.kr/card/1004",
   "jpSetUrl": "https://www.pokemon-card.com/ex/m7/",
   "notes": [
     "카드 번호는 한국 공식 카드 검색 상세 페이지의 번호를 따른다.",
     "075번과 077번은 일본판 수록 순서와 서로 바뀌어 있다.",
-    "시크릿 카드는 한국 공식 상세 페이지가 열리면 추가한다."
+    "113번은 일본판 공식 이미지다. 나머지 시크릿 카드는 한국 공식 상세 페이지가 열리면 추가한다."
   ],
   "cards": [
     {
@@ -2223,6 +2223,36 @@
       "jpStage": "スタジアム",
       "image": "078.webp",
       "thumb": "078-thumb.webp"
+    },
+    {
+      "number": "113",
+      "printedIn": "078",
+      "nameKo": "맥실러의 열혈",
+      "nameStatus": "verified-kr",
+      "nameJa": "マキシの熱血",
+      "rarity": "SAR",
+      "regulation": "J",
+      "type": null,
+      "typeKo": "물",
+      "category": "trainer",
+      "stage": "supporter",
+      "categoryKo": "서포트",
+      "halfKo": null,
+      "tags": [],
+      "hp": null,
+      "illustrator": "Tetsuo Hara",
+      "krCardId": "",
+      "krUrl": "",
+      "verifiedUrl": "https://www.pokemon-card.com/ex/m7/",
+      "jpCardId": null,
+      "jpUrl": null,
+      "jpNumber": "113",
+      "jpRarity": "SAR",
+      "jpStage": "サポート",
+      "image": "113.webp",
+      "thumb": "113-thumb.webp",
+      "imageSource": "https://www.pokemon-card.com/ex/m7/assets/images/card/m7-113-m01h7.webp",
+      "jpImageOnly": true
     }
   ]
 }

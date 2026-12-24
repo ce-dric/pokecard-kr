@@ -74,7 +74,7 @@ const barRows = rarityOrder
 const hasHitFilter = set.cards.some((card) => ["AR", "SR", "SAR", "MA", "UR", "MUR", "FUR", "ACE"].includes(card.rarity));
 const ledeText = hitsNote && (rarities.length === 0 || hitsNote.startsWith("이 상품은"))
   ? hitsNote
-  : `${set.productNameKo}에 수록된 ${set.cardCount}장을 모았습니다. 번호는 한국 공식 카드 검색의 번호를 따릅니다.${set.id === "m6" ? " 065번부터 076번까지는 일본판 수록 순서와 다릅니다." : ""}`;
+  : `${set.productNameKo}에 수록된 ${set.cardCount}장을 모았습니다. 번호는 한국 공식 카드 검색의 번호를 따릅니다.${set.id === "m6" ? " 065번부터 076번까지는 일본판 수록 순서와 다릅니다." : ""}${set.id === "m7" ? " 113번은 한국 공식 등록 전이라 일본판 이미지입니다." : ""}`;
 ---
 <Base title={title} description={description} jsonLd={jsonLd}>
   <div class="wrap">

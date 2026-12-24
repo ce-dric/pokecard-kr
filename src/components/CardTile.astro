@@ -33,6 +33,7 @@ const { set, card, eager = false } = Astro.props;
         {displayName(card)}
         {card.halfKo ? ` ${card.halfKo}` : ""}
         {usesJapaneseName(card) && <em class="ja-fallback">일본판 기준</em>}
+        {card.jpImageOnly && <em class="ja-fallback">일본판 이미지</em>}
       </span>
       <span class="tile-meta">
         <span class="num">{collector(card)}</span>

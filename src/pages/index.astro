@@ -76,6 +76,15 @@ const jsonLd = {
       </p>
     </header>
     <AdSlot id="home-top" />
+    <section class="block spot-top">
+      <div class="block-head">
+        <h2>많이 찾는 카드</h2>
+        <a href={withBase("rarity/")}>레어도 일람</a>
+      </div>
+      <div class="grid grid-spot">
+        {spotlight.map(({ set, card }) => <CardTile set={set} card={card} eager />)}
+      </div>
+    </section>
     <div class="tb">
       <div class="tb-l" data-kind-filters>
         <button type="button" class="chip" data-kind="all" aria-pressed="true">전체<span class="c">{kindCounts.all}</span></button>
@@ -109,15 +118,6 @@ const jsonLd = {
         </ul>
       </section>
     ))}
-    <section class="block">
-      <div class="block-head">
-        <h2>많이 찾는 카드</h2>
-        <a href={withBase("rarity/")}>레어도 일람</a>
-      </div>
-      <div class="grid grid-spot">
-        {spotlight.map(({ set, card }) => <CardTile set={set} card={card} eager />)}
-      </div>
-    </section>
   </div>
 </Base>
 <script is:inline>
@@ -170,3 +170,6 @@ const jsonLd = {
     });
   }
 </script>
+<style>
+  .spot-top { margin-bottom: 32px; }
+</style>

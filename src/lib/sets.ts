@@ -29,6 +29,8 @@ export interface Card {
   thumb: string;
   /** Where the card image came from when the official Korean detail page was not usable. */
   imageSource?: string | null;
+  /** Japanese official image shown until the Korean detail page opens. */
+  jpImageOnly?: boolean;
 }
 
 export interface ExternalLink {
