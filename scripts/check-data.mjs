@@ -58,6 +58,24 @@ for (const card of m7.cards) {
 const m7Files = readdirSync("public/images/cards/m7").filter((name) => name.endsWith(".webp"));
 if (m7Files.length !== 156) errors.push(`m7 webp count ${m7Files.length}`);
 
+for (const [id, count, prefix] of [["mf", 49, "BS2026010"], ["mg", 41, "BS2026011"]]) {
+  const deck = JSON.parse(readFileSync(new URL(`../src/data/sets/${id}.json`, import.meta.url), "utf8"));
+  if (deck.cards.length !== count || deck.cardCount !== count) errors.push(`${id} card count ${deck.cards.length}`);
+  if (new Set(deck.cards.map((card) => card.number)).size !== count) errors.push(`${id} duplicate numbers`);
+  for (const card of deck.cards) {
+    if (card.nameStatus !== "verified-kr" || !card.nameKo) errors.push(`${id} ${card.number} missing verified Korean name`);
+    if (!card.krUrl?.startsWith(`https://pokemoncard.co.kr/cards/detail/${prefix}`)) errors.push(`${id} ${card.number} official URL`);
+    for (const name of [card.image, card.thumb]) {
+      const path = join("public/images/cards", id, name);
+      try {
+        if (statSync(path).size < 1000) errors.push(`${path} too small`);
+      } catch {
+        errors.push(`missing ${path}`);
+      }
+    }
+  }
+}
+
 const m6aFile = new URL("../src/data/sets/m6a.json", import.meta.url);
 const m6a = JSON.parse(readFileSync(m6aFile, "utf8"));
 const m6aExpected = { "": 134, RR: 10, AR: 20, SAR: 10, FUR: 2 };
@@ -573,7 +591,7 @@ if (megaText.includes("MEGA 확장팩이라고 적혀")) {
   errors.push("glossary mega still says every Korean product name is MEGA 확장팩");
 }
 if (!(megaTerm?.links?.setSeries ?? []).includes("MEGA")) errors.push("glossary mega missing MEGA series link");
-for (const id of ["m6", "m6a", "m7", "mee", "mem", "mez"]) {
+for (const id of ["m6", "m6a", "m7", "mf", "mg", "mee", "mem", "mez"]) {
   const cardSet = allSets.find((item) => item.id === id);
   if (!cardSet || cardSet.series !== "MEGA") errors.push(`glossary mega series missing ${id}`);
 }
