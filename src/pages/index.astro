@@ -13,11 +13,19 @@ function productKind(set: CardSet): "exp" | "high" | "deck" {
   return "deck";
 }
 
-const storm = sets.find((item) => item.id === "m6") ?? sets[0];
-const spotlight = storm.cards.filter(
-  (card) => card.nameKo === "메가레쿠쟈 ex" && (card.rarity === "SAR" || card.rarity === "MUR"),
-);
-
+// GA4 조회수 상위 카드 (2026-11-26 ~ 12-23). 가끔 확인해서 직접 갱신한다.
+const spotlight = [
+  ["m1s", "087"],
+  ["m5", "026"],
+  ["m5", "118"],
+  ["m2", "116"],
+  ["m6a", "151"],
+  ["m1l", "090"],
+].flatMap(([id, number]) => {
+  const set = sets.find((item) => item.id === id);
+  const card = set?.cards.find((item) => item.number === number);
+  return set && card ? [{ set, card }] : [];
+});
 const kindCounts = {
   all: sets.length,
   exp: sets.filter((s) => productKind(s) === "exp").length,
@@ -107,7 +115,7 @@ const jsonLd = {
         <a href={withBase("rarity/")}>레어도 일람</a>
       </div>
       <div class="grid grid-spot">
-        {spotlight.map((card) => <CardTile set={storm} card={card} eager />)}
+        {spotlight.map(({ set, card }) => <CardTile set={set} card={card} eager />)}
       </div>
     </section>
   </div>
