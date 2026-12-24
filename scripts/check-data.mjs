@@ -173,7 +173,7 @@ const memWanted = [
 ];
 if (mem.cardCount !== 19 || mem.cards.length !== 19) errors.push(`mem card count ${mem.cards.length}`);
 if (mem.printedTotal !== 17) errors.push(`mem printed total ${mem.printedTotal}`);
-if (mem.krProductUrl !== "https://pokemoncard.co.kr/card/968") errors.push("mem product url");
+if (mem.krProductUrl !== "https://pokemoncard.co.kr/card/966") errors.push("mem product url");
 if (mem.regulation !== "I, J") errors.push(`mem regulation ${mem.regulation}`);
 if (mem.packsPerBox !== 1 || mem.packPriceKr !== 17000 || mem.cardsPerPack !== 60 || mem.boxPriceKr !== 0) {
   errors.push("mem deck product facts");
@@ -262,7 +262,7 @@ const meeNames = {
 };
 if (mee.id !== "mee" || mee.slug !== "mega-starter-eevee") errors.push("mee id");
 if (mee.productNameKo !== "MEGA 스타터 세트 ex 「이브이 ex」") errors.push("mee product name");
-if (mee.krProductUrl !== "https://pokemoncard.co.kr/card/966") errors.push("mee product url");
+if (mee.krProductUrl !== "https://pokemoncard.co.kr/card/968") errors.push("mee product url");
 if (mee.releaseDateKr !== "2026-09-30" || mee.packPriceKr !== 17000) errors.push("mee release or price");
 if (mee.packsPerBox !== 1 || mee.cardsPerPack !== 60 || mee.boxPriceKr !== 0) {
   errors.push("mee deck product facts");

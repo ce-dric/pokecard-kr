@@ -29,7 +29,7 @@ const dateDot = set.releaseDateKr.replaceAll("-", ".");
 const priceLine =
   set.packsPerBox > 1
     ? `팩 ${formatWon(set.packPriceKr)}, 상자 ${formatWon(set.boxPriceKr)}`
-    : `${isDeckBundle(set) ? "세트" : "덱"} ${formatWon(set.packPriceKr)}`;
+    : `${isDeckBundle(set) ? "세트" : "덱"} ${formatWon(set.packPriceKr || set.boxPriceKr)}`;
 const kindLabel = set.productNameKo
   .replace(`「${set.nameKo}」`, "")
   .replace(`"${set.nameKo}"`, "")

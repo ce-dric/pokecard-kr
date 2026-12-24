@@ -910,7 +910,7 @@ def main() -> None:
         "nameJa": "ナイトワンダラー",
         "productNameKo": PRODUCT,
         "productNameJa": "ポケモンカードゲーム スカーレット＆バイオレット 強化拡張パック「ナイトワンダラー」",
-        "series": "SV",
+        "series": "스칼렛&바이올렛",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "SV6a",
         "releaseDateKr": "2024-08-09",

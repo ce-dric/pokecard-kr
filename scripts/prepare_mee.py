@@ -792,7 +792,7 @@ def main() -> None:
         "packsPerBox": 1,
         "printedTotal": printed_total,
         "cardCount": len(cards),
-        "krProductUrl": "https://pokemoncard.co.kr/card/966",
+        "krProductUrl": "https://pokemoncard.co.kr/card/968",
         "jpSetUrl": "https://www.pokemon-card.com/ex/me/",
         "notes": [
             "카드 이름, 번호, 레어도, 타입은 한국 공식 카드 상세에 적힌 것만 넣었다.",

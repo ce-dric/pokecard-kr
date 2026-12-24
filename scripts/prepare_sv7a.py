@@ -908,7 +908,7 @@ def main() -> None:
         "nameJa": "楽園ドラゴーナ",
         "productNameKo": PRODUCT,
         "productNameJa": "ポケモンカードゲーム スカーレット＆バイオレット 強化拡張パック「楽園ドラゴーナ」",
-        "series": "SV",
+        "series": "스칼렛&바이올렛",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "SV7a",
         "releaseDateKr": "2024-10-30",
