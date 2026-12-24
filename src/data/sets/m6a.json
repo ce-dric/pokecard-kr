@@ -4583,7 +4583,7 @@
     {
       "number": "155",
       "printedIn": "103",
-      "nameKo": "게노세크트 EX 플라스마단",
+      "nameKo": "게노세크트 EX",
       "nameStatus": "verified-kr",
       "nameJa": "ゲノセクトEX",
       "rarity": "",
@@ -4595,7 +4595,8 @@
       "categoryKo": "기본 포켓몬",
       "halfKo": null,
       "tags": [
-        "포켓몬 EX"
+        "포켓몬 EX",
+        "플라스마단"
       ],
       "hp": 170,
       "illustrator": "Eske Yoshinob",

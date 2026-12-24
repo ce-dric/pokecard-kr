@@ -661,6 +661,7 @@ def main() -> None:
         "jpSetUrl": "https://www.pokemon-card.com/ex/m7/",
         "notes": [
             "카드 번호는 한국 공식 카드 검색 상세 페이지의 번호를 따른다.",
+            "075번과 077번은 일본판 수록 순서와 서로 바뀌어 있다.",
             "시크릿 카드는 한국 공식 상세 페이지가 열리면 추가한다.",
         ],
         "cards": cards,
