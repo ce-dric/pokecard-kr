@@ -6,6 +6,7 @@ import { SITE_NAME } from "../lib/site";
 const title = `소개 | ${SITE_NAME}`;
 const description =
   "한국판 포켓몬 카드 게임의 세트별 카드 리스트 사이트입니다. 이름과 번호는 한국 공식 카드 검색에서 확인한 정보만 사용합니다.";
+import { CONTACT_URL } from "../lib/site";
 ---
 <Base title={title} description={description}>
   <div class="wrap">
@@ -48,7 +49,7 @@ const description =
     </p>
     <h2>운영</h2>
     <p>
-      운영은 세드릭입니다. 문의와 정정은 <a href="https://github.com/ce-dric/pokecard-kr">깃허브</a>로 남겨 주세요.
+      운영은 세드릭입니다. 문의와 정정은 <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">문의 남기기</a>로 남겨 주세요.
       지금은 광고 코드가 없습니다.
     </p>
     </div>
