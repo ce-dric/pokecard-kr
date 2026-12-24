@@ -706,6 +706,10 @@ def main() -> None:
     jp_rows = fetch_jp_cards()
     print("japanese", len(jp_rows))
     match_jp(kr_rows, jp_rows)
+    # 031 풍선 does not pass the automatic match, so pair it with the official Japanese card by id.
+    for kr in kr_rows:
+        if kr["nameKo"] == "풍선" and not kr.get("jp"):
+            kr["jp"] = next((jp for jp in jp_rows if jp["jpCardId"] == "50848" and jp["jpName"] == "ふうせん"), None)
     matched = sum(1 for row in kr_rows if row.get("jp"))
     print("matched", matched)
     cards = [build_card(row) for row in kr_rows]
