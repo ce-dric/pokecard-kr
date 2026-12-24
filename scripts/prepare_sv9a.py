@@ -905,7 +905,7 @@ def main() -> None:
         "nameJa": "熱風のアリーナ",
         "productNameKo": PRODUCT,
         "productNameJa": "ポケモンカードゲーム スカーレット＆バイオレット 強化拡張パック「熱風のアリーナ」",
-        "series": "SV",
+        "series": "스칼렛&바이올렛",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "SV9a",
         "releaseDateKr": "2025-05-16",

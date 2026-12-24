@@ -912,7 +912,7 @@ def main() -> None:
         "nameJa": "変幻の仮面",
         "productNameKo": PRODUCT,
         "productNameJa": "ポケモンカードゲーム スカーレット＆バイオレット 拡張パック「変幻の仮面」",
-        "series": "SV",
+        "series": "스칼렛&바이올렛",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "SV6",
         "releaseDateKr": "2024-06-21",

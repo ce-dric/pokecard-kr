@@ -784,7 +784,7 @@ def main() -> None:
     ]
     print("number diffs", number_diffs)
     # Product price, deck size, and dates are copied from the official product
-    # pages, not from card text: pokemoncard.co.kr/card/968 and
+    # pages, not from card text: pokemoncard.co.kr/card/966 and
     # pokemon-card.com/ex/me/. packsPerBox 1 means one constructed deck.
     # Pages show pack and box rows only when packsPerBox is greater than 1.
     payload = {
@@ -805,7 +805,7 @@ def main() -> None:
         "packsPerBox": 1,
         "printedTotal": printed_total,
         "cardCount": len(cards),
-        "krProductUrl": "https://pokemoncard.co.kr/card/968",
+        "krProductUrl": "https://pokemoncard.co.kr/card/966",
         "jpSetUrl": "https://www.pokemon-card.com/ex/me/#mem",
         "notes": [
             "카드 이름, 번호, 레어도, 타입은 한국 공식 카드 상세에 적힌 것만 넣었다.",

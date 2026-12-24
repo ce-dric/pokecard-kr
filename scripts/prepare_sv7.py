@@ -910,7 +910,7 @@ def main() -> None:
         "nameJa": "ステラミラクル",
         "productNameKo": PRODUCT,
         "productNameJa": "ポケモンカードゲーム スカーレット＆バイオレット 拡張パック「ステラミラクル」",
-        "series": "SV",
+        "series": "스칼렛&바이올렛",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "SV7",
         "releaseDateKr": "2024-09-06",

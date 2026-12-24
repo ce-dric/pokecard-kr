@@ -33,7 +33,7 @@ interface Props {
 }
 const { set } = Astro.props;
 const title = `${set.nameKo} 카드 리스트 | ${set.productNameKo}`;
-const description = `${set.productNameKo} 카드 리스트 ${set.cardCount}종. 레어도, 타입별로 거르고 각 카드 페이지로 이동합니다. 한국 발매 ${formatDate(set.releaseDateKr)}.`;
+const description = `${set.productNameKo} 카드 리스트 ${set.cardCount}종. ${set.cards.some((card) => card.rarity) ? "레어도, 타입별로" : "타입별로"} 거르고 각 카드 페이지로 이동합니다. 한국 발매 ${formatDate(set.releaseDateKr)}.`;
 const listUrl = Astro.url.href;
 const jsonLd = {
   "@context": "https://schema.org",
@@ -67,14 +67,12 @@ const hitsHref = withBase(hitsSetPath(set));
 const boxName = `${set.id}.webp`;
 const boxExists = existsSync(join(process.cwd(), "public", "images", "boxes", boxName));
 const cover = set.cards.find((card) => card.thumb) ?? set.cards[0];
-const kindLabel = set.productNameKo
-  .replace(`「${set.nameKo}」`, "")
-  .replace(`"${set.nameKo}"`, "")
-  .trim();
+const kindLabel = set.productNameKo.replace(/\s*[「"][^「」"]*[」"]\s*$/, "").trim();
 const barRows = rarityOrder
   .map((code) => rarities.find((row) => row.code === code))
   .filter((row): row is (typeof rarities)[number] => Boolean(row));
-const ledeText = hitsNote
+const hasHitFilter = set.cards.some((card) => ["AR", "SR", "SAR", "MA", "UR", "MUR", "FUR", "ACE"].includes(card.rarity));
+const ledeText = hitsNote && (rarities.length === 0 || hitsNote.startsWith("이 상품은"))
   ? hitsNote
   : `${set.productNameKo}에 수록된 ${set.cardCount}장을 모았습니다. 번호는 한국 공식 카드 검색의 번호를 따릅니다.${set.id === "m6" ? " 065번부터 076번까지는 일본판 수록 순서와 다릅니다." : ""}`;
 ---
@@ -114,7 +112,7 @@ const ledeText = hitsNote
         <dt>한국 발매</dt>
         <dd>
           {formatDate(set.releaseDateKr)}
-          <small>일본 {formatDate(set.releaseDateJp)}</small>
+          {set.releaseDateJp && <small>일본 {formatDate(set.releaseDateJp)}</small>}
         </dd>
       </div>
       <div>
@@ -145,7 +143,7 @@ const ledeText = hitsNote
         <div>
           <dt>{isDeckBundle(set) ? "세트" : "덱"}</dt>
           <dd>
-            {formatWon(set.packPriceKr)}
+            {formatWon(set.packPriceKr || set.boxPriceKr)}
             <small>{isDeckBundle(set) ? `60장 덱 ${set.cardsPerPack / 60}개` : `${set.cardsPerPack}장`}</small>
           </dd>
         </div>
@@ -174,7 +172,7 @@ const ledeText = hitsNote
             ))}
           </div>
         </div>
-        <a class="more" href={hitsHref}>{HITS_NAV_LABEL} {hitCount}장 모아보기 →</a>
+        {hitCount > 0 && <a class="more" href={hitsHref}>{HITS_NAV_LABEL} {hitCount}장 모아보기 →</a>}
       </div>
     )}
 
@@ -190,18 +188,18 @@ const ledeText = hitsNote
     {opinion && <OpinionLine opinion={opinion} />}
 
     <div class="filters" data-card-filters>
-      <div class="filter-row" data-group="rarity">
+      {rarities.length > 0 && <div class="filter-row" data-group="rarity">
         <span class="filter-label">레어도</span>
         <div class="filter-options">
           <button type="button" data-value="all" aria-pressed="true">전체</button>
-          <button type="button" data-value="hit" aria-pressed="false">AR 이상</button>
+          {hasHitFilter && <button type="button" data-value="hit" aria-pressed="false">AR 이상</button>}
           {rarities.map((row) => (
             <button type="button" data-value={row.code} aria-pressed="false">
               {row.code}<span class="c">{row.count}</span>
             </button>
           ))}
         </div>
-      </div>
+      </div>}
       <div class="filter-row" data-group="type">
         <span class="filter-label">타입</span>
         <div class="filter-options">

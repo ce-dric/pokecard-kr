@@ -647,6 +647,9 @@ def download_images(cards: list[dict]) -> None:
 
 
 def build_card(kr: dict) -> dict:
+    if kr["number"] == "031":
+        # The detail page says 아이템, but the card itself is printed 포켓몬의 도구.
+        kr = {**kr, "categoryKo": "포켓몬의 도구"}
     group, stage = category_from_ko(kr["categoryKo"])
     type_code = KO_TYPE.get(kr["typeKo"], "")
     if not type_code and group == "energy":
@@ -791,7 +794,7 @@ def main() -> None:
         "slug": "special-deck-set-mega",
         "nameKo": "메가장크로다일, 메가망나뇽, 메가팬텀",
         "nameJa": "メガオーダイル、メガカイリュー、メガゲンガー",
-        "productNameKo": PRODUCT,
+        "productNameKo": PRODUCT.replace("・", ", "),
         "productNameJa": "ポケモンカードゲーム MEGA スペシャルデッキセットMEGA メガオーダイル・メガカイリュー・メガゲンガー",
         "series": "MEGA",
         "regulation": ", ".join(regulation_marks),

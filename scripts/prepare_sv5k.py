@@ -910,7 +910,7 @@ def main() -> None:
         "nameJa": "ワイルドフォース",
         "productNameKo": PRODUCT,
         "productNameJa": "ポケモンカードゲーム スカーレット＆バイオレット 拡張パック「ワイルドフォース」",
-        "series": "SV",
+        "series": "스칼렛&바이올렛",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "SV5K",
         "releaseDateKr": "2024-03-06",

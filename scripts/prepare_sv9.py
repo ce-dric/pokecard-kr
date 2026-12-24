@@ -908,7 +908,7 @@ def main() -> None:
         "nameJa": "バトルパートナーズ",
         "productNameKo": PRODUCT,
         "productNameJa": "ポケモンカードゲーム スカーレット＆バイオレット 拡張パック「バトルパートナーズ」",
-        "series": "SV",
+        "series": "스칼렛&바이올렛",
         "regulation": ", ".join(regulation_marks),
         "expansionMark": "SV9",
         "releaseDateKr": "2025-03-21",
