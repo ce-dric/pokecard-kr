@@ -10,6 +10,7 @@ export default defineConfig({
   site,
   base,
   trailingSlash: "always",
+  redirects: { "/game": `${base.replace(/\/$/, "")}/game/rules/` },
   integrations: [sitemap()],
   vite: {
     plugins: [searchIndexPlugin(), deckCatalogPlugin()],
